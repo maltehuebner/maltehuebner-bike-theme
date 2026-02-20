@@ -7,15 +7,22 @@
 
 get_header();
 
-$current_year = (int) date('Y');
-$stats = malte_races_get_season_stats($current_year);
+$season_year = (int) date('Y');
+$stats = malte_races_get_season_stats($season_year);
+
+// Fall back to previous year if current season has no races yet
+if ($stats['race_count'] === 0 && $season_year > 2020) {
+    $season_year--;
+    $stats = malte_races_get_season_stats($season_year);
+}
+
 $races = malte_races_get_races(12);
 ?>
 
 <section class="season-stats">
     <div class="season-stats-badge">
         <span class="live-dot"></span>
-        Saison <?php echo esc_html($current_year); ?>
+        Saison <?php echo esc_html($season_year); ?>
     </div>
     <div class="season-stats-grid">
         <div class="season-stat">
