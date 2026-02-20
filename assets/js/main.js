@@ -56,12 +56,14 @@
         const isSingle = container.id === 'map-single';
 
         const map = L.map(container, {
-            zoomControl: isSingle,
+            zoomControl: false,
             attributionControl: true,
-            dragging: isSingle,
-            scrollWheelZoom: isSingle,
-            doubleClickZoom: isSingle,
-            touchZoom: isSingle,
+            dragging: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            touchZoom: false,
+            boxZoom: false,
+            keyboard: false,
         });
 
         L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
