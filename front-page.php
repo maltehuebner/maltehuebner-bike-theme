@@ -33,7 +33,6 @@ $races = malte_races_get_races(12);
 <section class="section" id="races">
     <div class="section-header">
         <h2 class="section-title">Letzte Rennen</h2>
-        <span class="section-subtitle">Importiert von Strava</span>
     </div>
 
     <?php if ($races->have_posts()) : ?>
