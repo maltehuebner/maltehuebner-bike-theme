@@ -14,6 +14,7 @@ while (have_posts()) :
     $polyline  = get_post_meta($post_id, '_race_polyline', true);
     $distance  = (float) get_post_meta($post_id, '_race_distance', true);
     $time      = (int) get_post_meta($post_id, '_race_moving_time', true);
+    $elapsed   = (int) get_post_meta($post_id, '_race_elapsed_time', true);
     $elevation = (int) get_post_meta($post_id, '_race_elevation_gain', true);
     $race_date = get_post_meta($post_id, '_race_date', true);
     $race_type = get_post_meta($post_id, '_race_type', true) ?: 'road';
@@ -29,65 +30,72 @@ while (have_posts()) :
 ?>
 
 <article class="single-race">
-    <div class="single-race-map"
-         id="map-single"
-         data-polyline="<?php echo esc_attr($polyline); ?>"
-         data-race-type="<?php echo esc_attr($race_type); ?>">
+    <!-- Full-bleed map with title overlay -->
+    <div class="race-hero">
+        <div class="race-hero-map"
+             id="map-single"
+             data-polyline="<?php echo esc_attr($polyline); ?>"
+             data-race-type="<?php echo esc_attr($race_type); ?>">
+        </div>
+        <div class="race-hero-overlay">
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="back-link">&larr; Alle Rennen</a>
+            <h1 class="race-hero-title"><?php the_title(); ?></h1>
+            <time class="race-hero-date"><?php echo esc_html($formatted_date); ?></time>
+        </div>
     </div>
 
-    <div class="single-race-content">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="back-link">&larr; Alle Rennen</a>
+    <!-- Key stats bar -->
+    <div class="race-key-stats">
+        <div class="race-key-stat">
+            <span class="race-key-stat-value"><?php echo esc_html(number_format($distance, 1, ',', '.')); ?></span>
+            <span class="race-key-stat-unit">km</span>
+        </div>
+        <div class="race-key-stat">
+            <span class="race-key-stat-value"><?php echo esc_html(malte_races_format_time($time)); ?></span>
+        </div>
+        <div class="race-key-stat">
+            <span class="race-key-stat-value"><?php echo esc_html(number_format($speed, 1, ',', '.')); ?></span>
+            <span class="race-key-stat-unit">km/h</span>
+        </div>
+        <div class="race-key-stat">
+            <span class="race-key-stat-value"><?php echo esc_html(number_format($elevation, 0, ',', '.')); ?></span>
+            <span class="race-key-stat-unit">Hm</span>
+        </div>
+    </div>
 
-        <header class="single-race-header">
-            <h1><?php the_title(); ?></h1>
-            <time class="single-race-date"><?php echo esc_html($formatted_date); ?></time>
-        </header>
-
-        <div class="single-race-stats">
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html(number_format($distance, 1, ',', '.')); ?></div>
-                <div class="race-stat-label">Distanz (km)</div>
-            </div>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html(malte_races_format_time($time)); ?></div>
-                <div class="race-stat-label">Fahrzeit</div>
-            </div>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html(number_format($speed, 1, ',', '.')); ?></div>
-                <div class="race-stat-label">Schnitt (km/h)</div>
-            </div>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html(number_format($elevation, 0, ',', '.')); ?></div>
-                <div class="race-stat-label">Höhenmeter</div>
-            </div>
+    <!-- Extended stats -->
+    <div class="race-details">
+        <?php if ($max_speed > 0 || $avg_watts > 0 || $avg_heartrate > 0) : ?>
+        <div class="race-detail-grid">
             <?php if ($max_speed > 0) : ?>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html(number_format($max_speed, 1, ',', '.')); ?></div>
-                <div class="race-stat-label">Max km/h</div>
+            <div class="race-detail">
+                <div class="race-detail-value"><?php echo esc_html(number_format($max_speed, 1, ',', '.')); ?></div>
+                <div class="race-detail-label">Max km/h</div>
             </div>
             <?php endif; ?>
             <?php if ($avg_watts > 0) : ?>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html($avg_watts); ?></div>
-                <div class="race-stat-label">Watt (Ø)</div>
+            <div class="race-detail">
+                <div class="race-detail-value"><?php echo esc_html($avg_watts); ?></div>
+                <div class="race-detail-label">Watt (Ø)</div>
             </div>
             <?php endif; ?>
             <?php if ($avg_heartrate > 0) : ?>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html($avg_heartrate); ?></div>
-                <div class="race-stat-label">HF (Ø)</div>
+            <div class="race-detail">
+                <div class="race-detail-value"><?php echo esc_html($avg_heartrate); ?></div>
+                <div class="race-detail-label">HF (Ø)</div>
             </div>
             <?php endif; ?>
             <?php if ($max_heartrate > 0) : ?>
-            <div class="race-stat">
-                <div class="race-stat-value"><?php echo esc_html($max_heartrate); ?></div>
-                <div class="race-stat-label">HF (Max)</div>
+            <div class="race-detail">
+                <div class="race-detail-value"><?php echo esc_html($max_heartrate); ?></div>
+                <div class="race-detail-label">HF (Max)</div>
             </div>
             <?php endif; ?>
         </div>
+        <?php endif; ?>
 
         <?php if (get_the_content()) : ?>
-        <div class="single-race-description">
+        <div class="race-description">
             <?php the_content(); ?>
         </div>
         <?php endif; ?>
@@ -95,7 +103,7 @@ while (have_posts()) :
         <?php if ($strava_id) : ?>
         <a href="https://www.strava.com/activities/<?php echo esc_attr($strava_id); ?>"
            class="strava-link" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
             Auf Strava ansehen
         </a>
         <?php endif; ?>

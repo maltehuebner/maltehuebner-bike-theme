@@ -317,92 +317,174 @@ a {
 .single-race {
     position: relative;
     z-index: 1;
-    padding-top: 64px;
 }
 
-.single-race-map {
-    height: 50vh;
-    min-height: 400px;
-    border-bottom: 1px solid var(--border);
+/* Hero: Map with title overlay */
+.race-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    margin-top: 64px;
 }
 
-.single-race-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
+.race-hero-map {
+    position: absolute;
+    inset: 0;
 }
 
-.back-link {
+.race-hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    background: linear-gradient(
+        to top,
+        rgba(10, 10, 15, 0.95) 0%,
+        rgba(10, 10, 15, 0.6) 40%,
+        rgba(10, 10, 15, 0.1) 70%,
+        transparent 100%
+    );
+    pointer-events: none;
+    z-index: 500;
+}
+
+.race-hero-overlay > * {
+    pointer-events: auto;
+}
+
+.race-hero .back-link {
     display: inline-block;
-    color: var(--text-muted);
-    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
     font-weight: 500;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     transition: color 0.2s;
 }
 
-.back-link:hover {
+.race-hero .back-link:hover {
+    color: #fff;
+}
+
+.race-hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.race-hero-date {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Key stats bar */
+.race-key-stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 2rem 2rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.race-key-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0 2.5rem;
+    border-right: 1px solid var(--border);
+}
+
+.race-key-stat:last-child {
+    border-right: none;
+}
+
+.race-key-stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-race);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.race-key-stat-unit {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Detail stats */
+.race-details {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.race-detail-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.race-detail {
+    text-align: center;
+}
+
+.race-detail-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
     color: var(--text-primary);
 }
 
-.single-race-header {
-    margin-bottom: 2rem;
+.race-detail-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-top: 0.25rem;
 }
 
-.single-race-header h1 {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    margin: 0.75rem 0;
-}
-
-.single-race-date {
-    font-size: 1rem;
-    color: var(--text-secondary);
-}
-
-.single-race-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-}
-
-.single-race-stats .race-stat {
-    padding: 1rem;
-}
-
-.single-race-stats .race-stat-value {
-    font-size: 1.25rem;
-}
-
-.single-race-stats .race-stat-label {
-    font-size: 0.75rem;
-}
-
-.single-race-description {
+.race-description {
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .strava-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.6rem 1.2rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 100px;
     border: 1px solid var(--border);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    transition: all 0.2s;
+    transition: all 0.3s;
 }
 
 .strava-link:hover {
     border-color: #fc4c02;
     color: #fc4c02;
+    box-shadow: 0 0 20px rgba(252, 76, 2, 0.15);
 }
 
 /* Footer */
@@ -437,8 +519,12 @@ a {
     .race-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
     .race-card-stats { grid-template-columns: repeat(2, 1fr); }
-    .single-race-header h1 { font-size: 1.75rem; }
-    .single-race-stats { grid-template-columns: repeat(2, 1fr); }
+    .race-hero { min-height: 350px; height: 50vh; }
+    .race-hero-overlay { padding: 1.5rem; }
+    .race-key-stats { flex-wrap: wrap; gap: 1rem; }
+    .race-key-stat { border-right: none; padding: 0 1rem; }
+    .race-key-stat-value { font-size: 1.5rem; }
+    .race-detail-grid { flex-wrap: wrap; gap: 2rem; }
 }
 
 /* Scrollbar */
