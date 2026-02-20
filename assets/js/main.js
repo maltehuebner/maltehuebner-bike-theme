@@ -129,7 +129,7 @@
     }
 
     /**
-     * Split-flap display animation for stat counters
+     * Counter roll animation for stat values
      */
     function initFlipCounters() {
         var counters = document.querySelectorAll('.flip-value');
@@ -137,16 +137,13 @@
             var target = el.dataset.target || '';
             if (!target) return;
 
-            // Create a char element for each character
+            // Create a span for each character
             var chars = target.split('').map(function (ch) {
                 var span = document.createElement('span');
                 span.className = 'flip-char' + (/[.:,]/.test(ch) ? ' is-separator' : '');
-                var inner = document.createElement('span');
-                inner.className = 'flip-inner';
-                inner.textContent = /[.:,]/.test(ch) ? ch : '0';
-                span.appendChild(inner);
+                span.textContent = /[.:,]/.test(ch) ? ch : '0';
                 el.appendChild(span);
-                return { el: span, inner: inner, target: ch, isSep: /[.:,]/.test(ch) };
+                return { el: span, target: ch, isSep: /[.:,]/.test(ch) };
             });
 
             // Animate each digit with staggered timing
@@ -156,23 +153,14 @@
 
                 var delay = 300 + digitIndex * 120;
                 var targetDigit = parseInt(c.target, 10) || 0;
-                var steps = Math.max(targetDigit + 3, 6); // flap through several digits
+                var steps = Math.max(targetDigit + 3, 6);
                 var step = 0;
 
                 setTimeout(function () {
                     var interval = setInterval(function () {
                         step++;
-                        c.el.classList.add('flipping');
-                        var displayDigit = step >= steps ? targetDigit : (step * 3 + i) % 10;
-                        c.inner.textContent = displayDigit;
-
-                        setTimeout(function () {
-                            c.el.classList.remove('flipping');
-                        }, 150);
-
-                        if (step >= steps) {
-                            clearInterval(interval);
-                        }
+                        c.el.textContent = step >= steps ? targetDigit : (step * 3 + i) % 10;
+                        if (step >= steps) clearInterval(interval);
                     }, 80);
                 }, delay);
 
