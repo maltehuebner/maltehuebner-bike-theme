@@ -11,28 +11,22 @@ $stats = malte_races_get_total_stats();
 $races = malte_races_get_races(12);
 ?>
 
-<section class="season-stats">
-    <div class="season-stats-badge">
-        <span class="live-dot"></span>
-        Gesamt
+<section class="total-stats">
+    <div class="total-stat">
+        <span class="total-stat-value"><?php echo esc_html($stats['race_count']); ?></span>
+        <span class="total-stat-label">Rennen</span>
     </div>
-    <div class="season-stats-grid">
-        <div class="season-stat">
-            <div class="season-stat-value"><?php echo esc_html($stats['race_count']); ?></div>
-            <div class="season-stat-label">Rennen</div>
-        </div>
-        <div class="season-stat">
-            <div class="season-stat-value"><?php echo esc_html(number_format($stats['total_distance'], 0, ',', '.')); ?></div>
-            <div class="season-stat-label">Kilometer</div>
-        </div>
-        <div class="season-stat">
-            <div class="season-stat-value"><?php echo esc_html(number_format($stats['total_elevation'], 0, ',', '.')); ?></div>
-            <div class="season-stat-label">Hm</div>
-        </div>
-        <div class="season-stat">
-            <div class="season-stat-value"><?php echo esc_html(malte_races_format_total_hours($stats['total_time'])); ?></div>
-            <div class="season-stat-label">Stunden</div>
-        </div>
+    <div class="total-stat">
+        <span class="total-stat-value"><?php echo esc_html(number_format($stats['total_distance'], 0, ',', '.')); ?></span>
+        <span class="total-stat-label">km</span>
+    </div>
+    <div class="total-stat">
+        <span class="total-stat-value"><?php echo esc_html(number_format($stats['total_elevation'], 0, ',', '.')); ?></span>
+        <span class="total-stat-label">Hm</span>
+    </div>
+    <div class="total-stat">
+        <span class="total-stat-value"><?php echo esc_html(malte_races_format_total_hours($stats['total_time'])); ?></span>
+        <span class="total-stat-label">Stunden</span>
     </div>
 </section>
 

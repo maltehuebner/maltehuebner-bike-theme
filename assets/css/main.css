@@ -113,48 +113,39 @@ a {
 }
 
 /* Hero */
-.season-stats {
+.total-stats {
     position: relative;
     z-index: 1;
     display: flex;
-    align-items: center;
-    gap: 2rem;
-    padding: 1.25rem 2rem;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0;
+    padding: 1.5rem 2rem 0.5rem;
     margin: 5rem auto 0;
     max-width: 1400px;
     animation: fadeInUp 0.8s ease-out;
 }
 
-.season-stats-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: var(--bg-surface);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    white-space: nowrap;
-}
-
-.season-stats-badge .live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #4ade80;
-    animation: pulse-dot 1.5s ease-in-out infinite;
-}
-
-.season-stats-grid {
+.total-stat {
     display: flex;
-    gap: 2rem;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0 1.5rem;
+    border-right: 1px solid var(--border);
 }
 
-.season-stat-value {
+.total-stat:first-child {
+    padding-left: 0;
+}
+
+.total-stat:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.total-stat-value {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: 700;
     background: var(--gradient-race);
     -webkit-background-clip: text;
@@ -162,13 +153,12 @@ a {
     background-clip: text;
 }
 
-.season-stat-label {
-    font-size: 0.7rem;
+.total-stat-label {
+    font-size: 0.75rem;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    margin-top: 0.1rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
 }
 
 @keyframes fadeInUp {
@@ -466,9 +456,8 @@ a {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .season-stats { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-    .season-stats-grid { gap: 1.5rem; }
-    .season-stat-value { font-size: 1.1rem; }
+    .total-stats { flex-wrap: wrap; justify-content: center; }
+    .total-stat-value { font-size: 1.2rem; }
     .race-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
     .race-card-stats { grid-template-columns: repeat(2, 1fr); }
