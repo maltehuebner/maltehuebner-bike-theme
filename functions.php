@@ -27,6 +27,7 @@ function malte_races_setup(): void {
 
     register_nav_menus([
         'primary' => __('Hauptnavigation', 'malte-races'),
+        'footer'  => __('Footer-Navigation', 'malte-races'),
     ]);
 }
 add_action('after_setup_theme', 'malte_races_setup');
