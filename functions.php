@@ -94,25 +94,13 @@ function malte_races_get_races(int $count = 12): WP_Query {
 }
 
 /**
- * Get aggregated season stats
+ * Get aggregated stats across all imported races
  */
-function malte_races_get_season_stats(int $year = 0): array {
-    if ($year === 0) {
-        $year = (int) date('Y');
-    }
-
+function malte_races_get_total_stats(): array {
     $races = new WP_Query([
         'post_type'      => 'race',
         'posts_per_page' => -1,
         'post_status'    => 'publish',
-        'meta_query'     => [
-            [
-                'key'     => '_race_date',
-                'value'   => [$year . '-01-01', $year . '-12-31'],
-                'compare' => 'BETWEEN',
-                'type'    => 'DATE',
-            ],
-        ],
     ]);
 
     $stats = [

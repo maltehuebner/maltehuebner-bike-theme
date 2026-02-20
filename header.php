@@ -10,8 +10,7 @@
 
 <nav class="site-nav">
     <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-brand">
-        <span class="dot"></span>
-        maltehübner<strong>.bike</strong>
+<span class="dot"></span><span>maltehübner<strong>.bike</strong></span>
     </a>
     <?php
     wp_nav_menu([
