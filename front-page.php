@@ -9,7 +9,6 @@ get_header();
 
 $stats    = malte_races_get_total_stats();
 $races    = malte_races_get_races(3);
-$upcoming = malte_races_get_upcoming();
 $has_more = $races->found_posts > 3;
 ?>
 
@@ -31,26 +30,6 @@ $has_more = $races->found_posts > 3;
         <span class="total-stat-label">Stunden</span>
     </div>
 </section>
-
-<?php if ($upcoming->have_posts()) : ?>
-<section class="section" id="upcoming">
-    <div class="section-header">
-        <h2 class="section-title">Anstehende Rennen</h2>
-    </div>
-    <ul class="upcoming-list">
-        <?php while ($upcoming->have_posts()) : $upcoming->the_post();
-            $race_date = get_post_meta(get_the_ID(), '_race_date', true);
-            $formatted = $race_date ? date_i18n('j. F Y', strtotime($race_date)) : '';
-        ?>
-        <li class="upcoming-item">
-            <span class="upcoming-name"><?php the_title(); ?></span>
-            <span class="upcoming-date"><?php echo esc_html($formatted); ?></span>
-        </li>
-        <?php endwhile; ?>
-    </ul>
-    <?php wp_reset_postdata(); ?>
-</section>
-<?php endif; ?>
 
 <section class="section" id="races">
     <div class="section-header">

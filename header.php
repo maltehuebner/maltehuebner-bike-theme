@@ -27,5 +27,6 @@
 function malte_races_fallback_menu(): void {
     echo '<ul class="nav-links">';
     echo '<li><a href="' . esc_url(home_url('/')) . '">Rennen</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/termine/')) . '">Termine</a></li>';
     echo '</ul>';
 }

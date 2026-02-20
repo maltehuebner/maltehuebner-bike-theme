@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('MALTE_RACES_VERSION', '1.6.0');
+define('MALTE_RACES_VERSION', '1.7.0');
 
 /**
  * Theme setup
