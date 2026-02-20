@@ -25,7 +25,6 @@ while (have_posts()) :
     $max_heartrate  = (int) get_post_meta($post_id, '_race_max_heartrate', true);
     $strava_id      = get_post_meta($post_id, '_race_strava_id', true);
 
-    $type_info      = malte_races_get_type_info($race_type);
     $formatted_date = $race_date ? date_i18n('d. F Y', strtotime($race_date)) : '';
 ?>
 
@@ -40,9 +39,6 @@ while (have_posts()) :
         <a href="<?php echo esc_url(home_url('/')); ?>" class="back-link">&larr; Alle Rennen</a>
 
         <header class="single-race-header">
-            <div class="race-card-type <?php echo esc_attr($type_info['class']); ?>">
-                <?php echo esc_html($type_info['label']); ?>
-            </div>
             <h1><?php the_title(); ?></h1>
             <time class="single-race-date"><?php echo esc_html($formatted_date); ?></time>
         </header>

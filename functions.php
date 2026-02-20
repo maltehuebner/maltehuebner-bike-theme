@@ -159,19 +159,3 @@ function malte_races_format_total_hours(int $seconds): string {
     return sprintf('%d:%02d', $hours, $mins);
 }
 
-/**
- * Get race type label and CSS class
- */
-function malte_races_get_type_info(string $type): array {
-    $types = [
-        'road'    => ['label' => 'Straße', 'class' => 'road'],
-        'gravel'  => ['label' => 'Gravel', 'class' => 'gravel'],
-        'crit'    => ['label' => 'Kriterium', 'class' => 'crit'],
-        'tt'      => ['label' => 'Zeitfahren', 'class' => 'tt'],
-        'cx'      => ['label' => 'Cyclocross', 'class' => 'cx'],
-        'track'   => ['label' => 'Bahn', 'class' => 'track'],
-        'default' => ['label' => 'Rennen', 'class' => 'road'],
-    ];
-
-    return $types[$type] ?? $types['default'];
-}

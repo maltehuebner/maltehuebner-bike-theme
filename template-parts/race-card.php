@@ -14,8 +14,6 @@ $race_date = get_post_meta($post_id, '_race_date', true);
 $race_type = get_post_meta($post_id, '_race_type', true) ?: 'road';
 $speed     = $time > 0 ? ($distance / ($time / 3600)) : 0;
 
-$type_info = malte_races_get_type_info($race_type);
-
 $formatted_date = $race_date ? date_i18n('d.m.Y', strtotime($race_date)) : '';
 ?>
 <article class="race-card" data-race-id="<?php echo esc_attr($post_id); ?>">
@@ -29,9 +27,6 @@ $formatted_date = $race_date ? date_i18n('d.m.Y', strtotime($race_date)) : '';
             <div class="race-card-top">
                 <div class="race-card-name"><?php the_title(); ?></div>
                 <div class="race-card-date"><?php echo esc_html($formatted_date); ?></div>
-            </div>
-            <div class="race-card-type <?php echo esc_attr($type_info['class']); ?>">
-                <?php echo esc_html($type_info['label']); ?>
             </div>
             <div class="race-card-stats">
                 <div class="race-stat">
