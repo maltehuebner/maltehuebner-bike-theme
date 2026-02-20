@@ -1,0 +1,137 @@
+/**
+ * Malte Races — Map initialization and polyline rendering
+ */
+(function () {
+    'use strict';
+
+    const TYPE_COLORS = {
+        road: '#ff4d4d',
+        gravel: '#ff8c42',
+        crit: '#a855f7',
+        tt: '#3b82f6',
+        cx: '#22c55e',
+        track: '#ec4899',
+    };
+
+    /**
+     * Decode a Google Encoded Polyline into an array of [lat, lng] pairs
+     */
+    function decodePolyline(encoded) {
+        const points = [];
+        let index = 0, lat = 0, lng = 0;
+
+        while (index < encoded.length) {
+            let b, shift = 0, result = 0;
+            do {
+                b = encoded.charCodeAt(index++) - 63;
+                result |= (b & 0x1f) << shift;
+                shift += 5;
+            } while (b >= 0x20);
+            lat += (result & 1) ? ~(result >> 1) : (result >> 1);
+
+            shift = 0;
+            result = 0;
+            do {
+                b = encoded.charCodeAt(index++) - 63;
+                result |= (b & 0x1f) << shift;
+                shift += 5;
+            } while (b >= 0x20);
+            lng += (result & 1) ? ~(result >> 1) : (result >> 1);
+
+            points.push([lat / 1e5, lng / 1e5]);
+        }
+
+        return points;
+    }
+
+    /**
+     * Initialize a Leaflet map inside a container element
+     */
+    function initMap(container) {
+        const polylineStr = container.dataset.polyline;
+        const raceType = container.dataset.raceType || 'road';
+
+        if (!polylineStr) return;
+
+        const isSingle = container.id === 'map-single';
+
+        const map = L.map(container, {
+            zoomControl: isSingle,
+            attributionControl: true,
+            dragging: isSingle,
+            scrollWheelZoom: isSingle,
+            doubleClickZoom: isSingle,
+            touchZoom: isSingle,
+        });
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19,
+        }).addTo(map);
+
+        const coords = decodePolyline(polylineStr);
+        const color = TYPE_COLORS[raceType] || TYPE_COLORS.road;
+
+        // Glow layer
+        L.polyline(coords, {
+            color: color,
+            weight: isSingle ? 10 : 8,
+            opacity: 0.2,
+            lineCap: 'round',
+            lineJoin: 'round',
+        }).addTo(map);
+
+        // Main polyline
+        const line = L.polyline(coords, {
+            color: color,
+            weight: isSingle ? 4 : 3,
+            opacity: 0.9,
+            lineCap: 'round',
+            lineJoin: 'round',
+        }).addTo(map);
+
+        // Start marker (green)
+        if (coords.length > 0) {
+            L.circleMarker(coords[0], {
+                radius: isSingle ? 7 : 5,
+                color: '#4ade80',
+                fillColor: '#4ade80',
+                fillOpacity: 1,
+                weight: 2,
+            }).addTo(map);
+
+            // Finish marker (red)
+            L.circleMarker(coords[coords.length - 1], {
+                radius: isSingle ? 7 : 5,
+                color: '#ff4d4d',
+                fillColor: '#ff4d4d',
+                fillOpacity: 1,
+                weight: 2,
+            }).addTo(map);
+        }
+
+        map.fitBounds(line.getBounds(), {
+            padding: isSingle ? [50, 50] : [30, 30],
+        });
+    }
+
+    /**
+     * Initialize all maps on the page
+     */
+    function initAllMaps() {
+        const containers = document.querySelectorAll('[data-polyline]');
+        containers.forEach(function (el) {
+            if (el.dataset.polyline) {
+                initMap(el);
+            }
+        });
+    }
+
+    // Run on DOM ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAllMaps);
+    } else {
+        initAllMaps();
+    }
+})();
