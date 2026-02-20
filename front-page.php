@@ -12,29 +12,27 @@ $stats = malte_races_get_season_stats($current_year);
 $races = malte_races_get_races(12);
 ?>
 
-<section class="hero">
-    <div class="hero-badge">
+<section class="season-stats">
+    <div class="season-stats-badge">
         <span class="live-dot"></span>
         Saison <?php echo esc_html($current_year); ?>
     </div>
-    <h1>Malte <span class="accent">races</span></h1>
-    <p class="hero-subtitle">Radrennen, Strecken und Ergebnisse — automatisch importiert von Strava.</p>
-    <div class="hero-stats">
-        <div class="hero-stat">
-            <div class="hero-stat-value"><?php echo esc_html($stats['race_count']); ?></div>
-            <div class="hero-stat-label">Rennen</div>
+    <div class="season-stats-grid">
+        <div class="season-stat">
+            <div class="season-stat-value"><?php echo esc_html($stats['race_count']); ?></div>
+            <div class="season-stat-label">Rennen</div>
         </div>
-        <div class="hero-stat">
-            <div class="hero-stat-value"><?php echo esc_html(number_format($stats['total_distance'], 0, ',', '.')); ?></div>
-            <div class="hero-stat-label">Kilometer</div>
+        <div class="season-stat">
+            <div class="season-stat-value"><?php echo esc_html(number_format($stats['total_distance'], 0, ',', '.')); ?></div>
+            <div class="season-stat-label">Kilometer</div>
         </div>
-        <div class="hero-stat">
-            <div class="hero-stat-value"><?php echo esc_html(number_format($stats['total_elevation'], 0, ',', '.')); ?></div>
-            <div class="hero-stat-label">Hm</div>
+        <div class="season-stat">
+            <div class="season-stat-value"><?php echo esc_html(number_format($stats['total_elevation'], 0, ',', '.')); ?></div>
+            <div class="season-stat-label">Hm</div>
         </div>
-        <div class="hero-stat">
-            <div class="hero-stat-value"><?php echo esc_html(malte_races_format_total_hours($stats['total_time'])); ?></div>
-            <div class="hero-stat-label">Stunden</div>
+        <div class="season-stat">
+            <div class="season-stat-value"><?php echo esc_html(malte_races_format_total_hours($stats['total_time'])); ?></div>
+            <div class="season-stat-label">Stunden</div>
         </div>
     </div>
 </section>
