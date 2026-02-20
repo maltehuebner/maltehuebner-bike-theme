@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('MALTE_RACES_VERSION', '1.5.0');
+define('MALTE_RACES_VERSION', '1.6.0');
 
 /**
  * Theme setup
@@ -35,7 +35,6 @@ add_action('after_setup_theme', 'malte_races_setup');
  * Enqueue styles and scripts
  */
 function malte_races_enqueue_assets(): void {
-    // Google Fonts
     wp_enqueue_style(
         'malte-races-fonts',
         'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap',
@@ -43,7 +42,6 @@ function malte_races_enqueue_assets(): void {
         null
     );
 
-    // Leaflet CSS
     wp_enqueue_style(
         'leaflet',
         'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
@@ -51,7 +49,6 @@ function malte_races_enqueue_assets(): void {
         '1.9.4'
     );
 
-    // Theme styles
     wp_enqueue_style(
         'malte-races-style',
         get_theme_file_uri('assets/css/main.css'),
@@ -59,7 +56,6 @@ function malte_races_enqueue_assets(): void {
         MALTE_RACES_VERSION
     );
 
-    // Leaflet JS
     wp_enqueue_script(
         'leaflet',
         'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
@@ -68,7 +64,6 @@ function malte_races_enqueue_assets(): void {
         true
     );
 
-    // Theme scripts
     wp_enqueue_script(
         'malte-races-script',
         get_theme_file_uri('assets/js/main.js'),
@@ -76,31 +71,75 @@ function malte_races_enqueue_assets(): void {
         MALTE_RACES_VERSION,
         true
     );
+
+    wp_localize_script('malte-races-script', 'malteRaces', [
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+        'nonce'   => wp_create_nonce('malte_races_load_more'),
+    ]);
 }
 add_action('wp_enqueue_scripts', 'malte_races_enqueue_assets');
 
 /**
- * Query race posts for the front page
+ * Query past race posts
  */
-function malte_races_get_races(int $count = 12): WP_Query {
+function malte_races_get_races(int $count = 3, int $offset = 0): WP_Query {
     return new WP_Query([
         'post_type'      => 'race',
         'posts_per_page' => $count,
+        'offset'         => $offset,
         'orderby'        => 'meta_value',
         'meta_key'       => '_race_date',
         'order'          => 'DESC',
         'post_status'    => 'publish',
+        'meta_query'     => [
+            [
+                'key'     => '_race_date',
+                'value'   => date('Y-m-d'),
+                'compare' => '<=',
+                'type'    => 'DATE',
+            ],
+        ],
     ]);
 }
 
 /**
- * Get aggregated stats across all imported races
+ * Query upcoming race posts (future dates)
+ */
+function malte_races_get_upcoming(): WP_Query {
+    return new WP_Query([
+        'post_type'      => 'race',
+        'posts_per_page' => -1,
+        'orderby'        => 'meta_value',
+        'meta_key'       => '_race_date',
+        'order'          => 'ASC',
+        'post_status'    => 'publish',
+        'meta_query'     => [
+            [
+                'key'     => '_race_date',
+                'value'   => date('Y-m-d'),
+                'compare' => '>',
+                'type'    => 'DATE',
+            ],
+        ],
+    ]);
+}
+
+/**
+ * Get aggregated stats across all past races
  */
 function malte_races_get_total_stats(): array {
     $races = new WP_Query([
         'post_type'      => 'race',
         'posts_per_page' => -1,
         'post_status'    => 'publish',
+        'meta_query'     => [
+            [
+                'key'     => '_race_date',
+                'value'   => date('Y-m-d'),
+                'compare' => '<=',
+                'type'    => 'DATE',
+            ],
+        ],
     ]);
 
     $stats = [
@@ -121,6 +160,35 @@ function malte_races_get_total_stats(): array {
 
     return $stats;
 }
+
+/**
+ * AJAX handler: load more race cards
+ */
+function malte_races_load_more(): void {
+    check_ajax_referer('malte_races_load_more', 'nonce');
+
+    $offset = (int) ($_POST['offset'] ?? 0);
+    $races = malte_races_get_races(6, $offset);
+
+    if ($races->have_posts()) {
+        ob_start();
+        while ($races->have_posts()) {
+            $races->the_post();
+            get_template_part('template-parts/race-card');
+        }
+        wp_reset_postdata();
+        $html = ob_get_clean();
+
+        wp_send_json_success([
+            'html'    => $html,
+            'hasMore' => ($offset + 6) < $races->found_posts,
+        ]);
+    } else {
+        wp_send_json_success(['html' => '', 'hasMore' => false]);
+    }
+}
+add_action('wp_ajax_malte_races_load_more', 'malte_races_load_more');
+add_action('wp_ajax_nopriv_malte_races_load_more', 'malte_races_load_more');
 
 /**
  * Format seconds into a readable time string
@@ -146,4 +214,3 @@ function malte_races_format_total_hours(int $seconds): string {
 
     return sprintf('%d:%02d', $hours, $mins);
 }
-

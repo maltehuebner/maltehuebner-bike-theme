@@ -171,14 +171,66 @@
         });
     }
 
+    /**
+     * Load more races via AJAX
+     */
+    function initLoadMore() {
+        var btn = document.getElementById('load-more');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+            var offset = parseInt(btn.dataset.offset, 10);
+            btn.disabled = true;
+            btn.textContent = 'Laden…';
+
+            var data = new FormData();
+            data.append('action', 'malte_races_load_more');
+            data.append('nonce', window.malteRaces.nonce);
+            data.append('offset', offset);
+
+            fetch(window.malteRaces.ajaxUrl, { method: 'POST', body: data })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res.success && res.data.html) {
+                        var grid = document.getElementById('race-grid');
+                        var temp = document.createElement('div');
+                        temp.innerHTML = res.data.html;
+
+                        while (temp.firstChild) {
+                            grid.appendChild(temp.firstChild);
+                        }
+
+                        // Init maps on new cards
+                        grid.querySelectorAll('[data-polyline]').forEach(function (el) {
+                            if (!el._leaflet_id && el.dataset.polyline) {
+                                initMap(el);
+                            }
+                        });
+
+                        btn.dataset.offset = offset + 6;
+                        btn.disabled = false;
+                        btn.textContent = 'Mehr anzeigen';
+
+                        if (!res.data.hasMore) {
+                            btn.parentNode.remove();
+                        }
+                    } else {
+                        btn.parentNode.remove();
+                    }
+                });
+        });
+    }
+
     // Run on DOM ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             initAllMaps();
             initFlipCounters();
+            initLoadMore();
         });
     } else {
         initAllMaps();
         initFlipCounters();
+        initLoadMore();
     }
 })();
