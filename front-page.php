@@ -13,19 +13,19 @@ $races = malte_races_get_races(12);
 
 <section class="total-stats">
     <div class="total-stat">
-        <span class="total-stat-value"><?php echo esc_html($stats['race_count']); ?></span>
+        <span class="flip-value" data-target="<?php echo esc_attr($stats['race_count']); ?>"></span>
         <span class="total-stat-label">Rennen</span>
     </div>
     <div class="total-stat">
-        <span class="total-stat-value"><?php echo esc_html(number_format($stats['total_distance'], 0, ',', '.')); ?></span>
+        <span class="flip-value" data-target="<?php echo esc_attr(number_format($stats['total_distance'], 0, ',', '.')); ?>"></span>
         <span class="total-stat-label">km</span>
     </div>
     <div class="total-stat">
-        <span class="total-stat-value"><?php echo esc_html(number_format($stats['total_elevation'], 0, ',', '.')); ?></span>
+        <span class="flip-value" data-target="<?php echo esc_attr(number_format($stats['total_elevation'], 0, ',', '.')); ?>"></span>
         <span class="total-stat-label">Hm</span>
     </div>
     <div class="total-stat">
-        <span class="total-stat-value"><?php echo esc_html(malte_races_format_total_hours($stats['total_time'])); ?></span>
+        <span class="flip-value" data-target="<?php echo esc_attr(malte_races_format_total_hours($stats['total_time'])); ?>"></span>
         <span class="total-stat-label">Stunden</span>
     </div>
 </section>

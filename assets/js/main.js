@@ -128,10 +128,67 @@
         });
     }
 
+    /**
+     * Split-flap display animation for stat counters
+     */
+    function initFlipCounters() {
+        var counters = document.querySelectorAll('.flip-value');
+        counters.forEach(function (el) {
+            var target = el.dataset.target || '';
+            if (!target) return;
+
+            // Create a char element for each character
+            var chars = target.split('').map(function (ch) {
+                var span = document.createElement('span');
+                span.className = 'flip-char' + (/[.:,]/.test(ch) ? ' is-separator' : '');
+                var inner = document.createElement('span');
+                inner.className = 'flip-inner';
+                inner.textContent = /[.:,]/.test(ch) ? ch : '0';
+                span.appendChild(inner);
+                el.appendChild(span);
+                return { el: span, inner: inner, target: ch, isSep: /[.:,]/.test(ch) };
+            });
+
+            // Animate each digit with staggered timing
+            var digitIndex = 0;
+            chars.forEach(function (c, i) {
+                if (c.isSep) return;
+
+                var delay = 300 + digitIndex * 120;
+                var targetDigit = parseInt(c.target, 10) || 0;
+                var steps = Math.max(targetDigit + 3, 6); // flap through several digits
+                var step = 0;
+
+                setTimeout(function () {
+                    var interval = setInterval(function () {
+                        step++;
+                        c.el.classList.add('flipping');
+                        var displayDigit = step >= steps ? targetDigit : (step * 3 + i) % 10;
+                        c.inner.textContent = displayDigit;
+
+                        setTimeout(function () {
+                            c.el.classList.remove('flipping');
+                        }, 150);
+
+                        if (step >= steps) {
+                            clearInterval(interval);
+                        }
+                    }, 80);
+                }, delay);
+
+                digitIndex++;
+            });
+        });
+    }
+
     // Run on DOM ready
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initAllMaps);
+        document.addEventListener('DOMContentLoaded', function () {
+            initAllMaps();
+            initFlipCounters();
+        });
     } else {
         initAllMaps();
+        initFlipCounters();
     }
 })();
